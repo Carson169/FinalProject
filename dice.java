@@ -16,6 +16,23 @@ public class dice {
         }
     }
 
+    public void setResults(int[] newResults){
+        boolean valid=true;
+        if(newResults.length==5){
+            for(int c=1;c<=5;c++){
+                if(newResults[c-1]>6&&newResults[c-1]<1){
+                    valid=false;
+                }
+            }
+        }else{
+            valid=false;
+        }
+
+        if(valid==true){
+            results=newResults;
+        }
+    }
+
     public int[] getResults(){ //Grants easy access to the results array.
         return results;
     }
@@ -47,30 +64,55 @@ public class dice {
     }
 
     public int checkDice(String outcome){
-        if(outcome=="threeOfAKind" || outcome=="fourOfAKind" || outcome=="yahtzee"){ //Checks how many dice you have of the same kind.
-            int amount=1;
-            for(int c=1;c<=5;c++){ //Goes through each result.
-                for(int v=1;v<=5;v++){ //Takes each result and compares it the other result.
+        if(outcome=="ThreeOfAKind" || outcome=="FourOfAKind" || outcome=="Yahtzee"){ //Checks how many dice you have of the same kind.
+            for(int c=1;c<=5;c++){
+                int matches=1;
+                for(int v=1;v<=5;v++){
                     if(v!=c && results[v-1]==results[c-1]){
-                        amount+=1; //If the results match, we uptick the amount by 1.
+                        matches+=1;
+                    }
+                }
+
+                if(matches>=3 && outcome=="ThreeOfAKind"){
+                    return results[1]+results[2]+results[3]+results[4]+results[5];
+                }
+
+                if(matches>=4 && outcome=="FourOfAKind"){
+                    return results[1]+results[2]+results[3]+results[4]+results[5];
+                }
+
+                if(matches==5 && outcome=="Yahtzee"){
+                    yahtzees+=1;
+                    if(yahtzees>1){
+                        return 100;
+                    }else{
+                        return 50;
                     }
                 }
             }
 
-            if(outcome=="threeOfAKind" && amount==3){ //Checks the outcome and the amount to ensure they match.
-                return results[0]+results[1]+results[2]+results[3]+results[4]; //Calculates the sum of all the results.
-            }else if(outcome=="fourOfAKind" && amount==4){
-                return results[0]+results[1]+results[2]+results[3]+results[4]; //Calculates the sum of all the results.
-            }else if(outcome=="yahtzee" && amount==5){
-                yahtzees+=1;
-                if(yahtzees>1){
-                    return 100;
-                }else{
-                    return 50;
+            return 0;
+        }else if(outcome=="SmallStraight" || outcome=="LargeStraight"){
+            for(int c=1;c<=5;c++){
+                int target=results[c-1]+1;
+                int successes=1;
+                for(int v=1;v<=5;v++){
+                    if(v!=c&&results[v-1]==target){
+                        target+=1;
+                        successes+=1;
+                    }
                 }
-            }else{
-                return 0; //If the outcome is invalid, we return 0 as this means they're discarding this part of the score card.
+
+                if(successes>=4 && outcome=="SmallStraight"){
+                    return 30;
+                }
+
+                if(successes==5 && outcome=="LargeStraight"){
+                    return 40;
+                }
             }
+
+            return 0;
         }else if(outcome=="ones" || outcome=="twos" || outcome=="threes" || outcome=="fours" || outcome=="fives" || outcome=="sixes"){
             int target=1; //Figures out which number we're looking to add up.
             if(outcome=="ones"){
