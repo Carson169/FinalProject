@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "TestDice",
+      "request": "launch",
+      "mainClass": "TestDice",
+      "projectName": "cmp129-week12-lab01"
+    },
+    {
+      "type": "java",
       "name": "LabLauncher",
       "request": "launch",
       "mainClass": "LabLauncher",
