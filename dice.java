@@ -1,7 +1,7 @@
 import java.util.Random;
 
 public class dice {
-    private int[] results={0,0,0,0,0};
+    public int[] results={0,0,0,0,0};
     private Random rand=new Random();
     private int yahtzees=0;
 
@@ -14,7 +14,7 @@ public class dice {
             for(int c=1;c<=5;c++){
                 boolean roll=toRoll[c-1]; //Obtains the boolean for whether or not the current result should be rerolled.
                 if(roll){
-                    results[c-1]=rand.nextInt(0,6);
+                    results[c-1]=rand.nextInt(1,7);
                 }
             }
         }
@@ -63,8 +63,9 @@ public class dice {
         String msg="Results:";
         for(int c=1;c<=5;c++){
             int val=results[c-1];
-            msg=msg+" "+getIcon(val);
+            msg=msg+" "+val;
         }
+        System.out.println("\n"+msg);
     }
 
     public int getYahtzees(){ //Grants easy access to the number of yahtzees scored.
@@ -78,7 +79,7 @@ public class dice {
     //FullHouse
     //Chance
     public int checkDice(String outcome){
-        if(outcome=="ThreeOfAKind" || outcome=="FourOfAKind" || outcome=="Yahtzee"){ //Checks how many dice you have of the same kind.
+        if(outcome.equals("ThreeOfAKind") || outcome.equals("FourOfAKind") || outcome.equals("Yahtzee")){ //Checks how many dice you have of the same kind.
             for(int c=1;c<=5;c++){
                 int matches=1;
                 for(int v=1;v<=5;v++){
@@ -87,15 +88,15 @@ public class dice {
                     }
                 }
 
-                if(matches>=3 && outcome=="ThreeOfAKind"){
-                    return results[1]+results[2]+results[3]+results[4]+results[5];
+                if(matches>=3 && outcome.equals("ThreeOfAKind")){
+                    return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
                 }
 
-                if(matches>=4 && outcome=="FourOfAKind"){
-                    return results[1]+results[2]+results[3]+results[4]+results[5];
+                if(matches>=4 && outcome.equals("FourOfAKind")){
+                    return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
                 }
 
-                if(matches==5 && outcome=="Yahtzee"){
+                if(matches==5 && outcome.equals("Yahtzee")){
                     yahtzees+=1;
                     if(yahtzees>1){
                         return 100;
@@ -106,7 +107,7 @@ public class dice {
             }
 
             return 0;
-        }else if(outcome=="SmallStraight" || outcome=="LargeStraight"){
+        }else if(outcome.equals("SmallStraight") || outcome.equals("LargeStraight")){
             for(int c=1;c<=5;c++){ //Goes through each result.
                 int target=results[c-1]+1; //Indicates what value to search for.
                 int targetsFound=1;
@@ -124,29 +125,29 @@ public class dice {
                     }
                 }
 
-                if(targetsFound>=4 && outcome=="SmallStraight"){ //If 4 or more matches are found, it is a small straight.
+                if(targetsFound>=4 && outcome.equals("SmallStraight")){ //If 4 or more matches are found, it is a small straight.
                     return 30;
                 }
 
-                if(targetsFound>=5 && outcome=="LargeStraight"){ //If 5 or more matches are found, it is a large straight.
+                if(targetsFound>=5 && outcome.equals("LargeStraight")){ //If 5 or more matches are found, it is a large straight.
                     return 40;
                 }
             }
 
             return 0;
-        }else if(outcome=="ones" || outcome=="twos" || outcome=="threes" || outcome=="fours" || outcome=="fives" || outcome=="sixes"){
+        }else if(outcome.equals("ones") || outcome.equals("twos") || outcome.equals("threes") || outcome.equals("fours") || outcome.equals("fives") || outcome.equals("sixes")){
             int target=1; //Figures out which number we're looking to add up.
-            if(outcome=="ones"){
+            if(outcome.equals("ones")){
                 target=1;
-            }else if(outcome=="twos"){
+            }else if(outcome.equals("twos")){
                 target=2;
-            }else if(outcome=="threes"){
+            }else if(outcome.equals("threes")){
                 target=3;
-            }else if(outcome=="fours"){
+            }else if(outcome.equals("fours")){
                 target=4;
-            }else if(outcome=="fives"){
+            }else if(outcome.equals("fives")){
                 target=5;
-            }else if(outcome=="sixes"){
+            }else if(outcome.equals("sixes")){
                 target=6;
             }
 
@@ -158,9 +159,9 @@ public class dice {
             }
 
             return total;
-        }else if(outcome=="Chance"){
+        }else if(outcome.equals("Chance")){
             return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
-        }else if(outcome=="FullHouse"){
+        }else if(outcome.equals("FullHouse")){
             boolean fullHouse=false;
             for(int c=1;c<=5;c++){
                 int target=results[c-1];
