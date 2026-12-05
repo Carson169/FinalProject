@@ -176,7 +176,7 @@ public class MainClass extends Application
             dice1.displayResults();
             for (int i = 0; i < 5; i++) 
             {
-                DiceLabel[i].setText(dice_symbols[dice_vals[i]]);
+                DiceLabel[i].setText(dice_symbols[dice_vals[i]-1]);
             }
         }
     }
