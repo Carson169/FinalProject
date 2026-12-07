@@ -11,8 +11,9 @@ import javafx.scene.layout.VBox;
 
 public class MainClass extends Application
 {
-    private int roundleft = 3;
-    private int totalleft = 10;
+    public int roundleft = 3;
+    public int totalleft = 13;
+    public boolean[] hold = {true, true, true, true, true}; // Used to determine which dice to roll
     @Override
     public void start(Stage YahtzeeStage)
     {
@@ -26,7 +27,6 @@ public class MainClass extends Application
         ResultField.setAlignment(Pos.CENTER);
         GridPane DiceGrid = new GridPane();
         int[] dice_vals = new int[5];
-        boolean[] hold = {true, true, true, true, true}; // Used to determine which dice to roll
         Button[] DiceLabel = new Button[5];
         Button[][] ScoreButtons = new Button[2][7];
         
@@ -82,13 +82,13 @@ public class MainClass extends Application
         TextField PointDisplay = new TextField("0");
         PointDisplay.setEditable(false);
         PointDisplay.setAlignment(Pos.CENTER);
-        TextField RollsLeft = new TextField("RollsLeft (Round):");
+        TextField RollsLeft = new TextField("Rolls Left This Round:");
         RollsLeft.setEditable(false);
         RollsLeft.setAlignment(Pos.CENTER);
-        TextField RollsLeft2 = new TextField("RollsLeft (Total):");
+        TextField RollsLeft2 = new TextField("Rounds Left:");
         RollsLeft2.setEditable(false);
         RollsLeft2.setAlignment(Pos.CENTER);
-        TextField RollsLeftNumber = new TextField(String.valueOf(roundleft));
+        TextField RollsLeftNumber = new TextField(String.valueOf((roundleft-1)));
         RollsLeftNumber.setEditable(false);
         RollsLeftNumber.setAlignment(Pos.CENTER);
         TextField RollsLeftNumber2 = new TextField(String.valueOf(totalleft));
@@ -108,38 +108,35 @@ public class MainClass extends Application
         YahtzeeStage.setScene(scene);
         YahtzeeStage.setTitle("Yahtzee");
         YahtzeeStage.show();
-        RollButton.setOnAction(event -> {updateDice(roundleft, totalleft, dice_symbols, DiceLabel, dice1, hold);
-        ScoreButtons[0][0].setOnAction(e -> updateOnes(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons));
+        RollButton.setOnAction(event -> {
+            if(roundleft >= 1)
+            {
+                updateDice(roundleft, totalleft, dice_symbols, DiceLabel, dice1, hold);
+                roundleft--;
+                RollsLeftNumber.setText(String.valueOf((roundleft)));
+                RollsLeftNumber2.setText(String.valueOf(totalleft));
+            }
+        });
+
+        ScoreButtons[0][0].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,0,"ones", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][1].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,1,"twos", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][2].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,2,"threes", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][3].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,3,"fours", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][4].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,4,"fives", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][5].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,5,"sixes", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[0][6].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,0,6,"Chance", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][0].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,0,"ThreeOfAKind", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][1].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,1,"FourOfAKind", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][2].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,2,"FullHouse", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][3].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,3,"SmallStraight", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][4].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,4,"LargeStraight", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][5].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,5,"Yahtzee", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
+        ScoreButtons[1][6].setOnAction(e -> updateScorecards(buttonLabels, buttonUsed, dice1, PointDisplay, ScoreButtons,1,6,"Bonus", RollsLeftNumber, RollsLeftNumber2, DiceLabel));
         DiceLabel[0].setOnAction(e -> updateHold(hold, DiceLabel, 0));
         DiceLabel[1].setOnAction(e -> updateHold(hold, DiceLabel, 1));
         DiceLabel[2].setOnAction(e -> updateHold(hold, DiceLabel, 2));
         DiceLabel[3].setOnAction(e -> updateHold(hold, DiceLabel, 3));
         DiceLabel[4].setOnAction(e -> updateHold(hold, DiceLabel, 4));
-        updateRolls(RollsLeftNumber, RollsLeftNumber2);});
-    }
-    public void updateRolls(TextField RollsLeftNumber, TextField RollsLeftNumber2)
-    {
-        if(totalleft <= 0 && roundleft <= 1)
-        {
-            RollsLeftNumber.setText("0");
-            RollsLeftNumber2.setText("0");
-            totalleft = 0;
-        }
-        else
-        {
-            if(roundleft == 0)
-            {
-                totalleft = totalleft - 1;
-                roundleft = 3;
-                RollsLeftNumber.setText(String.valueOf(roundleft));
-                RollsLeftNumber2.setText(String.valueOf(totalleft));
-            }
-            else
-            {
-                roundleft = roundleft - 1;
-                RollsLeftNumber.setText(String.valueOf(roundleft));
-            }
-        }
     }
     public static void main(String[] args) // Main Method
     {
@@ -161,38 +158,80 @@ public class MainClass extends Application
     
     public void updateDice(int dicevariable, int dicevariablename, String[] dice_symbols, Button[] DiceLabel, dice dice1, boolean[] hold) // Event that runs when the roll button is pressed. Used to update the dice visual.
     {
-        if(dicevariablename>0)
+        String DiceLabelCurrentText = String.valueOf(DiceLabel[0].getText());
+
+        if (DiceLabelCurrentText.equals("?") && dicevariable == 4) 
         {
-            if(dicevariable==0)
+            for (int i = 0; i < hold.length; i++)
             {
-                dice1.resetDice();
-                for(int c=1;c<=DiceLabel.length;c++){
-                    DiceLabel[c-1].setText("?");
-                }
-            }
-            dice1.diceRoll(hold);
-            
-            int[] dice_vals = dice1.getResults();
-            dice1.displayResults();
-            for (int i = 0; i < 5; i++) 
-            {
-                DiceLabel[i].setText(dice_symbols[dice_vals[i]-1]);
+                hold[i] = true;
+                DiceLabel[i].setStyle("-fx-font-size: 125px;");
             }
         }
+
+        if(dicevariable==0)
+        {
+            dice1.resetDice();
+            for(int c=1;c<=DiceLabel.length;c++){
+                DiceLabel[c-1].setText("?");
+            }
+        }
+        dice1.diceRoll(hold);
+        int[] dice_vals = dice1.getResults();
+        dice1.displayResults();
+        for (int i = 0; i < 5; i++) 
+        {
+            DiceLabel[i].setText(dice_symbols[dice_vals[i]-1]);
+        }    
     }
 
     //Scorecard update methods.
-    public void updateOnes(String[][] buttonLabels, boolean[][] buttonUsed, dice dice1, TextField PointDisplay, Button[][] ScoreButtons){
-        
-        if (buttonUsed[0][0] == false)
+    public void updateScorecards(String[][] buttonLabels, boolean[][] buttonUsed, dice dice1, TextField PointDisplay, Button[][] ScoreButtons, int row, int col, String checker, TextField RollsLeftNumber, TextField RollsLeftNumber2, Button[] DiceLabel){
+        if ((buttonUsed[row][col] == false) && !(row == 1 && col == 6))
         {   
-            buttonUsed[0][0] = true;
-            int val = dice1.checkDice("ones");
-            ScoreButtons[0][0].setStyle("-fx-background-color: red;");
+            buttonUsed[row][col] = true;
+            int val = dice1.checkDice(checker);
+            ScoreButtons[row][col].setStyle("-fx-background-color: red;");
             int currentPoints = Integer.parseInt(PointDisplay.getText());
             PointDisplay.setText(String.valueOf(currentPoints + val));
+            roundleft = 3;
+            totalleft--;
+            RollsLeftNumber.setText(String.valueOf(((roundleft))));
+            RollsLeftNumber2.setText(String.valueOf(totalleft));
+            for (int i = 0; i < 5; i++)
+            {
+                DiceLabel[i].setText("?");
+            }
+            dice1.resetDice();
+        }
+        else if ((buttonUsed[row][col] == false) && (row == 1 && col == 6) && (buttonUsed[1][5] == true))
+        {   
+            int val = dice1.checkDice("Yahtzee");
+            int currentPoints = Integer.parseInt(PointDisplay.getText());
+            PointDisplay.setText(String.valueOf(currentPoints + val));
+            roundleft = 3;
+            totalleft--;
+            RollsLeftNumber.setText(String.valueOf(((roundleft))));
+            RollsLeftNumber2.setText(String.valueOf(totalleft));
+            for (int i = 0; i < 5; i++)
+            {
+                DiceLabel[i].setText("?");
+            }
+            dice1.resetDice();
+        }
+        else{
+            System.out.println("This button has already been used.");
+        }
+        if(totalleft <= 0) return;
+        roundleft = 3;
+        dice1.resetDice();
+        for (int i = 0; i < 5; i++)
+        {
+            DiceLabel[i].setText("?");
+            hold[i] = true;
+            DiceLabel[i].setStyle("-fx-font-size: 125px;");
         }
         
     }
-
 }
+

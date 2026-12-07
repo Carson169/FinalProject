@@ -87,21 +87,23 @@ public class dice {
                         matches+=1;
                     }
                 }
+                if(results[0] != 0)
+                {
+                    if(matches>=3 && outcome.equals("ThreeOfAKind")){
+                        return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
+                    }
 
-                if(matches>=3 && outcome.equals("ThreeOfAKind")){
-                    return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
-                }
+                    if(matches>=4 && outcome.equals("FourOfAKind")){
+                        return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
+                    }
 
-                if(matches>=4 && outcome.equals("FourOfAKind")){
-                    return results[0]+results[1]+results[2]+results[3]+results[4]; //Returns the sum of all the results.
-                }
-
-                if(matches==5 && outcome.equals("Yahtzee")){
-                    yahtzees+=1;
-                    if(yahtzees>1){
-                        return 100;
-                    }else{
-                        return 50;
+                    if(matches==5 && outcome.equals("Yahtzee")){
+                        yahtzees+=1;
+                        if(yahtzees>1){
+                            return 100;
+                        }else{
+                            return 50;
+                        }
                     }
                 }
             }
