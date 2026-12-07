@@ -1,6 +1,5 @@
 import javafx.application.Application;
 import javafx.geometry.Pos;
-import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -8,6 +7,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class MainClass extends Application
 {
@@ -17,7 +17,8 @@ public class MainClass extends Application
     @Override
     public void start(Stage YahtzeeStage)
     {
-
+        Music music = new Music();
+        music.playSong("C:\\Users\\pereira.cristiano\\Favorites\\Downloads\\Malkuth Battle1.mp3");
         // Roll Button Set Up
 
         Button RollButton = new Button("Roll");

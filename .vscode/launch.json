@@ -27,7 +27,7 @@
       "name": "Run JavaFX Calculator (SDK, no Maven)",
       "request": "launch",
       "mainClass": "MainClass",
-      "vmArgs": "--module-path \"C:\\Users\\samples.carson\\Downloads\\openjfx-27.0.1_windows-x64_bin-sdk\\javafx-sdk-27.0.1\\lib\" --add-modules javafx.controls"
+      "vmArgs": "--module-path \"C:\\Users\\carson.samples\\Downloads\\openjfx-27.0.1_windows-x64_bin-sdk\\javafx-sdk-27.0.1\\lib\" --add-modules javafx.controls, javafx.media, javafx.fxml"
     }
   ]
 }
