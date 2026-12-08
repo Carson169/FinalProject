@@ -39,7 +39,6 @@ public class MainClass extends Application
         ResultField.setEditable(false);
         ResultField.setAlignment(Pos.CENTER);
         GridPane DiceGrid = new GridPane();
-        int[] dice_vals = new int[5];
         Button[] DiceLabel = new Button[5];
         Button[][] ScoreButtons = new Button[2][7];
         
@@ -135,6 +134,8 @@ public class MainClass extends Application
             System.out.print("Enter your username: ");
             user=newScanner.nextLine();
         }while(user.length()<1);
+
+        newScanner.close();
 
         YahtzeeStage.setTitle(user+"'s Yahtzee");
         YahtzeeStage.show();

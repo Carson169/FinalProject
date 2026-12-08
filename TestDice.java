@@ -25,5 +25,7 @@ public class TestDice {
             }
         }
 
+        newScanner.close();
+
     }
 }
