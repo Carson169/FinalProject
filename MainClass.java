@@ -11,6 +11,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+
+import java.util.Scanner;
 public class MainClass extends Application
 {
     public int roundleft = 3;
@@ -125,7 +127,16 @@ public class MainClass extends Application
             RollButton, ResultField, DiceGrid, OptionField, buttonGrid);
         Scene scene = new Scene(vbox, 1500, 1000);
         YahtzeeStage.setScene(scene);
-        YahtzeeStage.setTitle("Yahtzee");
+
+        Scanner newScanner=new Scanner(System.in);
+
+        String user="";
+        do{
+            System.out.print("Enter your username: ");
+            user=newScanner.nextLine();
+        }while(user.length()<1);
+
+        YahtzeeStage.setTitle(user+"'s Yahtzee");
         YahtzeeStage.show();
         RollButton.setOnAction(event -> {
             if(roundleft >= 1 && totalleft > 0)
