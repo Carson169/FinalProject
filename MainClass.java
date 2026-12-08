@@ -107,7 +107,7 @@ public class MainClass extends Application
         TextField RollsLeft2 = new TextField("Rounds Left:");
         RollsLeft2.setEditable(false);
         RollsLeft2.setAlignment(Pos.CENTER);
-        TextField RollsLeftNumber = new TextField(String.valueOf((roundleft-1)));
+        TextField RollsLeftNumber = new TextField(String.valueOf((roundleft)));
         RollsLeftNumber.setEditable(false);
         RollsLeftNumber.setAlignment(Pos.CENTER);
         TextField RollsLeftNumber2 = new TextField(String.valueOf(totalleft));
@@ -128,7 +128,7 @@ public class MainClass extends Application
         YahtzeeStage.setTitle("Yahtzee");
         YahtzeeStage.show();
         RollButton.setOnAction(event -> {
-            if(roundleft >= 1)
+            if(roundleft >= 1 && totalleft > 0)
             {
                 rollSFX.play();
                 updateDice(roundleft, totalleft, dice_symbols, DiceLabel, dice1, hold);
@@ -164,16 +164,17 @@ public class MainClass extends Application
     }
     public void updateHold(boolean[] hold, Button[] DiceLabel, int index) // Event that updates the dice to be held during a ro
     {
-        if (hold[index])
-        {
-            hold[index] = false;
-            DiceLabel[index].setStyle("-fx-font-size: 125px; -fx-background-color: red;");
-        }
-        else if (!hold[index])
-        {
-            hold[index] = true;
-            DiceLabel[index].setStyle("-fx-font-size: 125px;");
-        }
+        if (!DiceLabel[index].getText().equals("?"))
+            if (hold[index])
+            {
+                hold[index] = false;
+                DiceLabel[index].setStyle("-fx-font-size: 125px; -fx-background-color: red;");
+            }
+            else if (!hold[index])
+            {
+                hold[index] = true;
+                DiceLabel[index].setStyle("-fx-font-size: 125px;");
+            }
     }
     
     public void updateDice(int dicevariable, int dicevariablename, String[] dice_symbols, Button[] DiceLabel, dice dice1, boolean[] hold) // Event that runs when the roll button is pressed. Used to update the dice visual.
@@ -207,6 +208,10 @@ public class MainClass extends Application
 
     //Scorecard update methods.
     public void updateScorecards(String[][] buttonLabels, boolean[][] buttonUsed, dice dice1, TextField PointDisplay, Button[][] ScoreButtons, int row, int col, String checker, TextField RollsLeftNumber, TextField RollsLeftNumber2, Button[] DiceLabel){
+        if (totalleft <= 0)
+        {
+            return;
+        }
         if ((buttonUsed[row][col] == false) && !(row == 1 && col == 6))
         {   
             buttonUsed[row][col] = true;
@@ -225,7 +230,7 @@ public class MainClass extends Application
             dice1.resetDice();
         }
         else if ((buttonUsed[row][col] == false) && (row == 1 && col == 6) && (buttonUsed[1][5] == true))
-        {   
+        {  
             int val = dice1.checkDice("Yahtzee");
             int currentPoints = Integer.parseInt(PointDisplay.getText());
             PointDisplay.setText(String.valueOf(currentPoints + val));
@@ -239,8 +244,9 @@ public class MainClass extends Application
             }
             dice1.resetDice();
         }
-        else{
-            System.out.println("This button has already been used.");
+        else
+        {    
+            return;
         }
         if(totalleft <= 0) return;
         roundleft = 3;
