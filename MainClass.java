@@ -1,3 +1,5 @@
+import java.nio.file.Paths;
+
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -7,18 +9,26 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
-
 public class MainClass extends Application
 {
     public int roundleft = 3;
     public int totalleft = 13;
     public boolean[] hold = {true, true, true, true, true}; // Used to determine which dice to roll
+    public String track1 = "audio/Malkuth Battle1.mp3";
+    public String track2 = "audio/Library of Ruina OST - Malkuth Battle Theme 2.mp3";
+    public String track3 = "audio/Malkuth battle 3.mp3";
+    public String effect1 = "audio/Library of Ruina SFX - Click Dice Roll Finger Snap.mp3";
+    Music music = new Music();
+    AudioClip rollSFX = new AudioClip(Paths.get(effect1).toUri().toString());
     @Override
     public void start(Stage YahtzeeStage)
     {
-        Music music = new Music();
-        music.playSong("C:\\Users\\pereira.cristiano\\Favorites\\Downloads\\Malkuth Battle1.mp3");
+        
+        music.playSong(track1);
+
+        
         // Roll Button Set Up
 
         Button RollButton = new Button("Roll");
@@ -83,6 +93,14 @@ public class MainClass extends Application
         TextField PointDisplay = new TextField("0");
         PointDisplay.setEditable(false);
         PointDisplay.setAlignment(Pos.CENTER);
+        PointDisplay.textProperty().addListener((obs, oldScore, newScore) -> {
+            int currentPoints = Integer.parseInt(newScore);
+            if (currentPoints >= 150){
+                music.playSong(track3);
+            }else if(currentPoints >= 100){
+                music.playSong(track2);
+            }
+        });
         TextField RollsLeft = new TextField("Rolls Left This Round:");
         RollsLeft.setEditable(false);
         RollsLeft.setAlignment(Pos.CENTER);
@@ -112,6 +130,7 @@ public class MainClass extends Application
         RollButton.setOnAction(event -> {
             if(roundleft >= 1)
             {
+                rollSFX.play();
                 updateDice(roundleft, totalleft, dice_symbols, DiceLabel, dice1, hold);
                 roundleft--;
                 RollsLeftNumber.setText(String.valueOf((roundleft)));
